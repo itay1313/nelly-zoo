@@ -524,7 +524,9 @@ function master(c) {
   const comp = c.createDynamicsCompressor();
   comp.threshold.value = -12; comp.ratio.value = 8;
   const g = c.createGain(); g.gain.value = 0.9;
-  g.connect(comp).connect(c.destination); return g;
+  // a warm lowpass so the made-up animal calls sound soft and round, never buzzy
+  const warm = c.createBiquadFilter(); warm.type = "lowpass"; warm.frequency.value = 2400; warm.Q.value = 0.5;
+  g.connect(warm).connect(comp).connect(c.destination); return g;
 }
 function tone(c,out,o){
   const{wave="sine",f0,f1=f0,t,dur,peak=0.3,atk=0.012,vibHz=0,vibDepth=0}=o;
@@ -555,20 +557,20 @@ function noise(c,out,o){
 }
 const RECIPES={
   roar(c,o,t,p){const low=p.low||110,dur=p.dur||0.8;
-    tone(c,o,{wave:"sawtooth",f0:low*1.5,f1:low,t,dur,peak:0.34,vibHz:24,vibDepth:16});
+    tone(c,o,{wave:"triangle",f0:low*1.5,f1:low,t,dur,peak:0.4,vibHz:14,vibDepth:10});
     noise(c,o,{t,dur,peak:0.12,type:"lowpass",freq:800});},
   grunt(c,o,t,p){const low=p.low||130,dur=p.dur||0.22;
-    tone(c,o,{wave:"square",f0:low,f1:low*.8,t,dur,peak:0.3});
-    tone(c,o,{wave:"square",f0:low,f1:low*.8,t:t+dur+0.08,dur,peak:0.26});},
+    tone(c,o,{wave:"triangle",f0:low*2,f1:low*1.6,t,dur,peak:0.42,atk:0.03});
+    tone(c,o,{wave:"triangle",f0:low*2,f1:low*1.6,t:t+dur+0.08,dur,peak:0.36,atk:0.03});},
   squeak(c,o,t,p){const b=p.low?1100:1500,pk=p.soft?.2:.3;
     tone(c,o,{wave:"sine",f0:b,f1:b*1.5,t,dur:.1,peak:pk});
     tone(c,o,{wave:"sine",f0:b*1.1,f1:b*1.6,t:t+.16,dur:.1,peak:pk});},
   tweet(c,o,t){[1900,2500,2100].forEach((f,i)=>
     tone(c,o,{wave:"sine",f0:f,f1:f*1.3,t:t+i*.13,dur:.1,peak:.26}));},
   squawk(c,o,t,p){const b=p.hi?1100:800;
-    tone(c,o,{wave:"sawtooth",f0:b,f1:b*.7,t,dur:.18,peak:.28});
+    tone(c,o,{wave:"triangle",f0:b,f1:b*.7,t,dur:.18,peak:.3});
     noise(c,o,{t,dur:.18,peak:.1,type:"bandpass",freq:b*1.5,q:1.5});
-    tone(c,o,{wave:"sawtooth",f0:b,f1:b*.7,t:t+.26,dur:.18,peak:.25});},
+    tone(c,o,{wave:"triangle",f0:b,f1:b*.7,t:t+.26,dur:.18,peak:.27});},
 };
 
 function playAnimal(a) {
