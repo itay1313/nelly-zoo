@@ -323,7 +323,25 @@
   .game-listen { background:var(--sun); color:var(--ink); box-shadow:0 8px 0 #d99a00; width:108px; height:108px; font-size:50px; } .game-opt { border-color:var(--cream); background:var(--cream); padding:7px 7px 9px; border-radius:26px; } .game-opt .pic { aspect-ratio:1.12; border-radius:20px; } .game-opt .on { font-size:20px; font-weight:600; color:var(--ink); } .game-opt.correct { border-color:#5aa84e; background:#d8f0c4; } .game-opt.wrong { border-color:var(--red); background:#ffd9e2; }
   .game-options { max-width:560px; gap:12px; padding-top:8px; } .game-options.n2 { max-width:460px; } .game-options.n6 { grid-template-columns:repeat(3,1fr); } .game.mute-names .on { visibility:hidden; height:4px; } .spark svg { width:34px; height:34px; display:block; }
   @media (max-height:700px) { .animal-view { height:32vh; } .game-listen { width:78px; height:78px; font-size:36px; margin:6px auto 2px; } .game-opt .pic { aspect-ratio:1.5; } }
-  @media (max-height:520px) and (orientation:landscape) { .card { flex-direction:column; } .animal-view { width:260px; height:40vh; } }
+  @media (max-height:620px) and (orientation:portrait) { header { padding-top:max(10px,env(safe-area-inset-top)); } header h1 { font-size:40px; } .animal-view { height:27vh; } .card { gap:4px; } }
+  header { padding-top:max(clamp(6px,1.5vh,12px),env(safe-area-inset-top)); }
+  /* landscape phones: photo on one side, name and buttons on the other, nothing scrolls */
+  @media (max-height:520px) and (orientation:landscape) {
+    body { overflow:hidden; }
+    header { padding:6px 10px 0; } header h1 { font-size:clamp(30px,9vh,44px); }
+    .stage { align-items:center; padding:4px max(14px,env(safe-area-inset-right)) 4px max(14px,env(safe-area-inset-left)); }
+    .card { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-areas:"view name" "view en" "view actions"; align-content:center; align-items:center; max-width:760px; gap:2px 22px; padding:10px 14px 10px 10px; border-radius:28px; }
+    .animal-view { grid-area:view; width:min(46vw,58vh); height:min(46vw,58vh); }
+    .name-he { grid-area:name; font-size:clamp(44px,13vh,64px); } .name-en { grid-area:en; } .actions { grid-area:actions; width:100%; }
+    .btn-sound { min-height:44px; } .btn-say,.btn-say-he { min-height:44px; }
+    .nav { top:50%; transform:translateY(-50%); padding:0 2px; } .arrow { width:46px; height:46px; }
+    .progress-wrap { display:none; }
+    .foot { padding:6px 14px max(8px,env(safe-area-inset-bottom)); } .foot button { padding:10px 8px; font-size:17px; }
+    .game-options, .game-options.n2, .game-options.n6 { max-width:min(900px,100%); grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; padding:4px 14px 0; }
+    .game-options.n2 { grid-template-columns:repeat(2,minmax(0,170px)); justify-content:center; } .game-options.n6 { grid-template-columns:repeat(6,minmax(0,1fr)); }
+    .game-opt { padding:5px 5px 6px; border-radius:20px; } .game-opt .pic { aspect-ratio:1.1; border-radius:14px; } .game-opt .on { font-size:16px; }
+    .game-listen { width:60px; height:60px; font-size:28px; margin:2px auto; box-shadow:0 5px 0 #d99a00; } .game-feedback { font-size:30px; min-height:36px; padding:0; }
+  }
 </style>
 </head>
 <body>
@@ -727,7 +745,7 @@ function say(text, lang, btn) {
   speechSynthesis.cancel();
   const clean = /^he/i.test(lang) ? stripNikud(text) : text;
   const u = new SpeechSynthesisUtterance(clean);
-  u.lang = lang; u.rate = 0.8; u.pitch = 1.12;
+  u.lang = lang; u.rate = 0.9; u.pitch = 1;
   const v = voiceFor(lang);
   if (v) u.voice = v;
   u.onstart = () => btn.classList.add("playing");
@@ -744,6 +762,14 @@ async function sayHebrew(a, btn) {
   flashBtn(btn, 1300);
   const played = await playFile("he/" + a.en.toLowerCase() + ".mp3");
   if (!played) say(a.he, "he-IL", btn);
+}
+
+// English names are recorded too, in a child's voice; the browser voice is only the fallback
+async function sayEnglish(a, btn) {
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  flashBtn(btn, 1300);
+  const played = await playFile("en/" + a.en.toLowerCase() + ".mp3");
+  if (!played) say(a.en, "en-US", btn);
 }
 
 function flashBtn(btn, ms) {
@@ -763,7 +789,7 @@ soundBtn.onclick = () => {
 };
 
 sayHeBtn.onclick = () => sayHebrew(ANIMALS[idx], sayHeBtn);
-sayBtn.onclick   = () => say(ANIMALS[idx].en, "en-US", sayBtn);
+sayBtn.onclick   = () => sayEnglish(ANIMALS[idx], sayBtn);
 
 nameHeEl.addEventListener("click", () => sayHebrew(ANIMALS[idx], sayHeBtn));
 
@@ -854,7 +880,7 @@ const FAMILY = [["Lion","Tiger","Bear","Wolf","Fox"],["Elephant","Hippo","Rhino"
 const promptEl = document.getElementById("gamePrompt");
 
 function ask() {
-  if (askKind === "sound") playAnimal(gameAnswer); else if (askKind === "he") sayHebrew(gameAnswer, sayHeBtn); else say(gameAnswer.en, "en-US", sayBtn);
+  if (askKind === "sound") playAnimal(gameAnswer); else if (askKind === "he") sayHebrew(gameAnswer, sayHeBtn); else sayEnglish(gameAnswer, sayBtn);
 }
 
 function newRound() {
