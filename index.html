@@ -57,7 +57,6 @@
     font-size:clamp(22px,6vw,40px); color:#fff; font-weight:800; letter-spacing:1px;
     text-shadow:0 3px 0 #ff9ec4,0 4px 0 #f17fad,0 0 16px rgba(255,255,255,.5);
   }
-  .paw { font-size:.85em; }
 
   .stage { flex:1 1 auto; display:flex; align-items:center; justify-content:center; padding:6px 12px; min-height:0; }
 
@@ -91,10 +90,11 @@
   @keyframes photoin { from { opacity:0; } }
   .animal-emoji {
     position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    font-size:clamp(80px,24vw,140px); line-height:1;
-    filter:drop-shadow(0 8px 8px rgba(0,0,0,.15));
     transition:opacity .3s;
   }
+  /* the drawings are busts: stand them on the bottom edge so the cut-off shoulders read as a frame, not a floating sticker */
+  .animal-emoji { align-items:flex-end; }
+  .animal-emoji .art { width:70%; height:70%; filter:drop-shadow(0 8px 8px rgba(0,0,0,.15)); }
   .animal-photo.show + .animal-emoji { opacity:0; }
 
   .animal-view.pop    { animation:pop .55s cubic-bezier(.2,.9,.3,1.4); }
@@ -309,15 +309,15 @@
   html, body { font-family:Fredoka,"Varela Round",system-ui,sans-serif; color:var(--ink); } button { font-family:inherit; }
   body, .game { background:#8fcdf5; } .ic { width:1.15em; height:1.15em; flex:none; vertical-align:-.2em; }
   .hills { height:38%; background:radial-gradient(90% 100% at 18% 100%,#5aa84e 60%,transparent 60.5%),radial-gradient(100% 92% at 88% 100%,#7cc06a 60%,transparent 60.5%); } .sun { background:var(--sun); box-shadow:none; } .sun::before { background:none; } .cloud { filter:none; }
-  header h1 { font-family:Karantina; font-size:clamp(44px,12vw,76px); line-height:.85; letter-spacing:0; font-weight:700; color:var(--ink); text-shadow:none; } .paw { display:none; }
-  .card { background:var(--cream); border:0; border-radius:34px; box-shadow:0 9px 0 #4a103026; gap:8px; padding:12px 12px 18px; } .animal-view { width:100%; height:min(46vh,330px); border-radius:26px; background:var(--tint); box-shadow:none; } .animal-photo { border-radius:26px; object-position:50% 25%; } .animal-emoji { filter:none; }
+  header h1 { font-family:Karantina; font-size:clamp(44px,12vw,76px); line-height:.85; letter-spacing:0; font-weight:700; color:var(--ink); text-shadow:none; }
+  .card { background:var(--cream); border:0; border-radius:34px; box-shadow:0 9px 0 #4a103026; gap:8px; padding:12px 12px 18px; } .animal-view { width:100%; height:min(46vh,330px); border-radius:26px; background:var(--tint); box-shadow:none; } .animal-photo { border-radius:26px; object-position:50% 25%; }
   .name-he { font-family:Karantina; font-weight:700; font-size:clamp(54px,15vw,84px); line-height:.8; color:var(--ink); padding:4px 12px 0; } .name-en { color:var(--red); font-weight:600; }
   .btn, .btn-sound, .btn-say, .btn-say-he { border-radius:999px; font-weight:600; color:var(--ink); box-shadow:none; min-height:50px; } .btn-sound { background:var(--sun); box-shadow:0 5px 0 #d99a00; font-size:20px; padding-inline:28px; } .btn-say-he { background:#c8efc0; } .btn-say { background:#bfe9ff; } .btn-say-he,.btn-say { box-shadow:0 5px 0 #4a10301f; }
   .nav { top:min(23vh,170px); padding:0 6px; z-index:3; } .arrow { background:var(--cream); color:var(--ink); box-shadow:0 4px 0 #4a103044; }
   .progress-label { color:var(--ink); text-shadow:none; font-weight:600; } .progress-track { background:#fff8; width:190px; } .progress-fill { background:var(--red); }
   .foot { position:relative; z-index:1; display:flex; gap:10px; justify-content:center; padding:8px 14px max(14px,env(safe-area-inset-bottom)); } .foot button { margin:0; flex:1; max-width:230px; border-radius:999px; font-size:19px; font-weight:600; padding:14px 8px; } .game-btn,.celebrate-btn { background:var(--red); color:#fff; box-shadow:0 6px 0 #b91c42; } .all-btn { background:var(--cream); color:var(--ink); box-shadow:0 6px 0 #4a103033; }
   .sheet { background:#4a1030b0; backdrop-filter:none; } .sheet-inner { background:var(--cream); } .sheet-head h2,.game-head h2 { font-family:Karantina; font-weight:700; font-size:46px; line-height:.9; color:var(--ink); text-shadow:none; } .close-x { background:var(--ink); color:var(--cream); display:grid; place-items:center; }
-  .grid { grid-template-columns:repeat(auto-fill,minmax(98px,1fr)); } .tile { position:relative; background:#fff; padding:6px 6px 8px; } .tile.active { border-color:var(--red); background:#fff; } .pic { position:relative; display:grid; place-items:center; aspect-ratio:1; border-radius:16px; overflow:hidden; background:var(--t,#eee); font-size:44px; } .pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 25%; } .tile .tn { font-weight:600; color:var(--ink); } .stars { display:flex; justify-content:center; height:18px; } .stars .ic { width:16px; height:16px; } .stars .off { filter:grayscale(1) opacity(.25); }
+  .grid { grid-template-columns:repeat(auto-fill,minmax(98px,1fr)); } .tile { position:relative; background:#fff; padding:6px 6px 8px; } .tile.active { border-color:var(--red); background:#fff; } .pic { position:relative; display:grid; place-items:center; aspect-ratio:1; border-radius:16px; overflow:hidden; background:var(--t,#eee); } .pic .art { width:84%; height:84%; align-self:end; } .pic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 25%; } .tile .tn { font-weight:600; color:var(--ink); } .stars { display:flex; justify-content:center; height:18px; } .stars .ic { width:16px; height:16px; } .stars .off { filter:grayscale(1) opacity(.25); }
   .celebrate { background:#4a1030d0; backdrop-filter:none; } .celebrate-inner { background:var(--cream); box-shadow:none; } .celebrate-title { font-family:Karantina; font-size:66px; line-height:.85; color:var(--ink); } .celebrate-sub { color:var(--ink); } .celebrate-emoji { display:flex; justify-content:center; } .celebrate-emoji .ic { width:90px; height:90px; }
   .game-prompt,.game-score,.game-feedback { color:var(--ink); text-shadow:none; font-weight:600; } .game-score { display:flex; align-items:center; gap:5px; background:var(--cream); border-radius:16px; padding:7px 13px; } .game-feedback { font-family:Karantina; font-size:44px; line-height:1; min-height:56px; padding:4px 0 12px; }
   .game-listen { background:var(--sun); color:var(--ink); box-shadow:0 8px 0 #d99a00; width:108px; height:108px; font-size:50px; } .game-opt { border-color:var(--cream); background:var(--cream); padding:7px 7px 9px; border-radius:26px; } .game-opt .pic { aspect-ratio:1.12; border-radius:20px; } .game-opt .on { font-size:20px; font-weight:600; color:var(--ink); } .game-opt.correct { border-color:#5aa84e; background:#d8f0c4; } .game-opt.wrong { border-color:var(--red); background:#ffd9e2; }
@@ -373,13 +373,13 @@
   .seek { position:relative; display:flex; align-items:center; gap:10px; margin:6px auto 4px; padding:8px 10px 8px 20px; min-height:64px; border:0; border-radius:999px; background:var(--sun); color:var(--ink); box-shadow:0 6px 0 #d99a00; cursor:pointer; font-size:30px; }
   .seek:active { transform:translateY(4px); box-shadow:0 2px 0 #d99a00; }
   .seek .q { font-family:Karantina; font-size:56px; line-height:.6; }
-  .seek-pic { width:74px; height:74px; aspect-ratio:1; border-radius:50%; border:4px solid var(--cream); font-size:40px; display:none; }
+  .seek-pic { width:74px; height:74px; aspect-ratio:1; border-radius:50%; border:4px solid var(--cream); display:none; }
   .seek.show .seek-pic { display:grid; animation:pop .5s cubic-bezier(.2,.9,.3,1.4); } .seek.show .q { display:none; }
   .seek.talk { animation:pulse .7s ease 2; }
   .meadow { flex:1 1 auto; min-height:0; width:100%; display:flex; flex-wrap:wrap; justify-content:center; align-content:center; gap:var(--gap,14px); padding:8px 12px max(16px,env(safe-area-inset-bottom)); }
   .spot { position:relative; width:var(--sw,140px); height:calc(var(--sw,140px) * 1.1); border:0; background:none; cursor:pointer; clip-path:inset(-80% -20% 0 -20%); }
   .peek { position:absolute; left:17%; width:66%; top:47%; transition:transform .38s cubic-bezier(.2,.9,.3,1.35); }
-  .peek .pic { border-radius:50%; border:4px solid var(--cream); font-size:calc(var(--sw,140px) * .36); }
+  .peek .pic { border-radius:50%; border:4px solid var(--cream); } .peek .pic .art { align-self:center; width:80%; height:80%; }
   .spot.up .peek { transform:translateY(-80%); }
   .spot.up.hit .peek { animation:hop .7s .3s ease; }
   @keyframes hop { 0%,100%{translate:0 0} 30%{translate:0 -18%; scale:1.12 .9} 55%{scale:.94 1.08} }
@@ -393,7 +393,7 @@
   .spot.flown .bfly { transform:translate(60%,-340%) rotate(25deg) scale(1.3); opacity:0; }
   .spot.flown .bfly .w { animation:flap .14s ease-in-out infinite alternate; transform-origin:21px 21px; }
   .set-row { display:flex; justify-content:center; gap:6px; margin:4px 0 22px; }
-  .set-row .pic { width:46px; height:46px; aspect-ratio:1; border-radius:50%; border:3px solid #fff; font-size:26px; animation:hop 1s ease infinite; }
+  .set-row .pic { width:46px; height:46px; aspect-ratio:1; border-radius:50%; border:3px solid #fff; animation:hop 1s ease infinite; }
   .set-row .pic:nth-child(2){animation-delay:.12s} .set-row .pic:nth-child(3){animation-delay:.24s} .set-row .pic:nth-child(4){animation-delay:.36s} .set-row .pic:nth-child(5){animation-delay:.48s}
   @media (max-height:520px) and (orientation:landscape) { .seek { min-height:50px; margin:0 auto; font-size:24px; } .seek-pic { width:54px; height:54px; } .hide .game-head { padding-top:6px; } .hide .game-head h2 { font-size:36px; } .meadow { padding-top:2px; } }
   @media (max-width:380px) { .sun { width:50px; height:50px; left:6px; top:max(6px,env(safe-area-inset-top)); } }
@@ -410,7 +410,7 @@
   <div class="hills"></div>
 </div>
 
-<header><h1><span class="paw">🐾</span> גן החיות של נלי <span class="paw">🐾</span></h1></header>
+<header><h1>גן החיות של נלי</h1></header>
 
 <div class="stage">
   <div class="card" id="card">
@@ -421,7 +421,7 @@
     </nav>
     <div class="animal-view" id="animalView">
       <img class="animal-photo" id="animalPhoto" alt="">
-      <div class="animal-emoji" id="emoji">🦁</div>
+      <div class="animal-emoji" id="emoji"></div>
     </div>
     <div class="name-he" id="nameHe" title="לחץ לשמוע בעברית">אַרְיֵה</div>
     <div class="name-en" id="nameEn">Lion</div>
@@ -475,39 +475,40 @@
   </div>
 </div>
 
+<script src="art.js"></script>
 <script>
 const ANIMALS = [
-  { e:"🦁", he:"אַרְיֵה",      en:"Lion",       wiki:"Lion",                  f:"lion.mp3",      t:"#ffe2a8" },
-  { e:"🐯", he:"נָמֵר",        en:"Tiger",      wiki:"Tiger",                 f:"tiger.mp3",     t:"#ffd9a8" },
-  { e:"🐘", he:"פִּיל",         en:"Elephant",   wiki:"African elephant",      f:"elephant.mp3",  t:"#dcd6ee" },
-  { e:"🦒", he:"גִ'ירָפָה",     en:"Giraffe",    wiki:"Giraffe",               f:"giraffe.mp3",   t:"#fff0bf" },
-  { e:"🦓", he:"זֶבְּרָה",       en:"Zebra",      wiki:"Zebra",                 f:"zebra.mp3",     t:"#e8e8e8" },
-  { e:"🐒", he:"קוֹף",          en:"Monkey",     wiki:"Macaque",               f:"monkey.mp3",    t:"#ffe0b8" },
-  { e:"🦍", he:"גּוֹרִילָה",     en:"Gorilla",    wiki:"Gorilla",               f:"gorilla.mp3",   t:"#d7d7df" },
-  { e:"🐻", he:"דֹּב",          en:"Bear",       wiki:"Brown bear",            f:"bear.mp3",      t:"#e6cfb0" },
-  { e:"🐼", he:"פַּנְדָּה",       en:"Panda",      wiki:"Giant panda",           s:"squeak",p:{soft:1},           t:"#eeeeee" },
-  { e:"🐨", he:"קוֹאָלָה",       en:"Koala",      wiki:"Koala",                 s:"grunt", p:{low:120},          t:"#dcdce4" },
-  { e:"🦘", he:"קֶנְגּוּרוּ",     en:"Kangaroo",   wiki:"Kangaroo",              s:"grunt", p:{low:150},          t:"#ffdcc0" },
-  { e:"🐊", he:"תַּנִּין",        en:"Crocodile",  wiki:"Crocodile",             f:"crocodile.mp3", t:"#cfe8c0" },
-  { e:"🦛", he:"הִיפּוֹפּוֹטָם",   en:"Hippo",      wiki:"Hippopotamus",          f:"hippo.mp3",     t:"#d8d2e2" },
-  { e:"🦏", he:"קַרְנַף",        en:"Rhino",      wiki:"Rhinoceros",            s:"grunt", p:{low:90,dur:0.45}, t:"#dadada" },
-  { e:"🐍", he:"נָחָשׁ",         en:"Snake",      wiki:"Snake",                 f:"snake.mp3",     t:"#d6ecc0" },
-  { e:"🦎", he:"לְטָאָה",        en:"Lizard",     wiki:"Tokay gecko",           f:"lizard.wav",    t:"#d2ecd0" },
-  { e:"🐢", he:"צָב",           en:"Turtle",     wiki:"Turtle",                s:"squeak",p:{soft:1,low:1},      t:"#cfe9d2" },
-  { e:"🦩", he:"פְלָמִינְגּוֹ",    en:"Flamingo",   wiki:"Flamingo",              f:"flamingo.wav",  t:"#ffd6e6" },
-  { e:"🦆", he:"בַּרְווָז",       en:"Duck",       wiki:"Mallard",               f:"duck.mp3",      t:"#ffe9b0" },
-  { e:"🦜", he:"תֻּכִּי",         en:"Parrot",     wiki:"Parrot",                f:"parrot.mp3",    t:"#cfeede" },
-  { e:"🦚", he:"טַוָּס",         en:"Peacock",    wiki:"Peafowl",               f:"peacock.mp3",   t:"#cfe6ee" },
-  { e:"🦉", he:"יַנְשׁוּף",       en:"Owl",        wiki:"Owl",                   f:"owl.mp3",       t:"#e0d6c4" },
-  { e:"🦅", he:"נֶשֶׁר",         en:"Eagle",      wiki:"Bald eagle",            f:"eagle.mp3",     t:"#e2d6c8" },
-  { e:"🐧", he:"פִּינְגְּוִין",     en:"Penguin",    wiki:"Penguin",               s:"squawk",p:{hi:1},             t:"#d4e6f0" },
-  { e:"🦦", he:"לוּטְרָה",        en:"Otter",      wiki:"Otter",                 s:"squeak",p:{},                 t:"#dfe0d2" },
-  { e:"🦫", he:"בּוֹנֶה",         en:"Beaver",     wiki:"Beaver",                s:"squeak",p:{low:1},            t:"#e6d6c2" },
-  { e:"🦊", he:"שׁוּעָל",        en:"Fox",        wiki:"Red fox",               f:"fox.mp3",       t:"#ffdcc0" },
-  { e:"🐺", he:"זְאֵב",          en:"Wolf",       wiki:"Wolf",                  f:"wolf.mp3",      t:"#d6dae4" },
-  { e:"🦌", he:"אַיָּל",         en:"Deer",       wiki:"Deer",                  f:"deer.mp3",      t:"#e8d8c4" },
-  { e:"🐪", he:"גָּמָל",         en:"Camel",      wiki:"Camel",                 s:"grunt", p:{low:85,dur:0.7},  t:"#f0e2c2" },
-  { e:"🦔", he:"קִיפּוֹד",        en:"Hedgehog",   wiki:"Hedgehog",              s:"squeak",p:{},                 t:"#e6dcc8" },
+  { he:"אַרְיֵה",      en:"Lion",       wiki:"Lion",                  f:"lion.mp3",      t:"#ffe2a8" },
+  { he:"נָמֵר",        en:"Tiger",      wiki:"Tiger",                 f:"tiger.mp3",     t:"#ffd9a8" },
+  { he:"פִּיל",         en:"Elephant",   wiki:"African elephant",      f:"elephant.mp3",  t:"#dcd6ee" },
+  { he:"גִ'ירָפָה",     en:"Giraffe",    wiki:"Giraffe",               f:"giraffe.mp3",   t:"#fff0bf" },
+  { he:"זֶבְּרָה",       en:"Zebra",      wiki:"Zebra",                 f:"zebra.mp3",     t:"#e8e8e8" },
+  { he:"קוֹף",          en:"Monkey",     wiki:"Macaque",               f:"monkey.mp3",    t:"#ffe0b8" },
+  { he:"גּוֹרִילָה",     en:"Gorilla",    wiki:"Gorilla",               f:"gorilla.mp3",   t:"#d7d7df" },
+  { he:"דֹּב",          en:"Bear",       wiki:"Brown bear",            f:"bear.mp3",      t:"#e6cfb0" },
+  { he:"פַּנְדָּה",       en:"Panda",      wiki:"Giant panda",           s:"squeak",p:{soft:1},           t:"#eeeeee" },
+  { he:"קוֹאָלָה",       en:"Koala",      wiki:"Koala",                 s:"grunt", p:{low:120},          t:"#dcdce4" },
+  { he:"קֶנְגּוּרוּ",     en:"Kangaroo",   wiki:"Kangaroo",              s:"grunt", p:{low:150},          t:"#ffdcc0" },
+  { he:"תַּנִּין",        en:"Crocodile",  wiki:"Crocodile",             f:"crocodile.mp3", t:"#cfe8c0" },
+  { he:"הִיפּוֹפּוֹטָם",   en:"Hippo",      wiki:"Hippopotamus",          f:"hippo.mp3",     t:"#d8d2e2" },
+  { he:"קַרְנַף",        en:"Rhino",      wiki:"Rhinoceros",            s:"grunt", p:{low:90,dur:0.45}, t:"#dadada" },
+  { he:"נָחָשׁ",         en:"Snake",      wiki:"Snake",                 f:"snake.mp3",     t:"#d6ecc0" },
+  { he:"לְטָאָה",        en:"Lizard",     wiki:"Tokay gecko",           f:"lizard.wav",    t:"#d2ecd0" },
+  { he:"צָב",           en:"Turtle",     wiki:"Turtle",                s:"squeak",p:{soft:1,low:1},      t:"#cfe9d2" },
+  { he:"פְלָמִינְגּוֹ",    en:"Flamingo",   wiki:"Flamingo",              f:"flamingo.wav",  t:"#ffd6e6" },
+  { he:"בַּרְווָז",       en:"Duck",       wiki:"Mallard",               f:"duck.mp3",      t:"#ffe9b0" },
+  { he:"תֻּכִּי",         en:"Parrot",     wiki:"Parrot",                f:"parrot.mp3",    t:"#cfeede" },
+  { he:"טַוָּס",         en:"Peacock",    wiki:"Peafowl",               f:"peacock.mp3",   t:"#cfe6ee" },
+  { he:"יַנְשׁוּף",       en:"Owl",        wiki:"Owl",                   f:"owl.mp3",       t:"#e0d6c4" },
+  { he:"נֶשֶׁר",         en:"Eagle",      wiki:"Bald eagle",            f:"eagle.mp3",     t:"#e2d6c8" },
+  { he:"פִּינְגְּוִין",     en:"Penguin",    wiki:"Penguin",               s:"squawk",p:{hi:1},             t:"#d4e6f0" },
+  { he:"לוּטְרָה",        en:"Otter",      wiki:"Otter",                 s:"squeak",p:{},                 t:"#dfe0d2" },
+  { he:"בּוֹנֶה",         en:"Beaver",     wiki:"Beaver",                s:"squeak",p:{low:1},            t:"#e6d6c2" },
+  { he:"שׁוּעָל",        en:"Fox",        wiki:"Red fox",               f:"fox.mp3",       t:"#ffdcc0" },
+  { he:"זְאֵב",          en:"Wolf",       wiki:"Wolf",                  f:"wolf.mp3",      t:"#d6dae4" },
+  { he:"אַיָּל",         en:"Deer",       wiki:"Deer",                  f:"deer.mp3",      t:"#e8d8c4" },
+  { he:"גָּמָל",         en:"Camel",      wiki:"Camel",                 s:"grunt", p:{low:85,dur:0.7},  t:"#f0e2c2" },
+  { he:"קִיפּוֹד",        en:"Hedgehog",   wiki:"Hedgehog",              s:"squeak",p:{},                 t:"#e6dcc8" },
 ];
 
 let idx = 0;
@@ -702,7 +703,7 @@ function loadPhoto(a) {
 }
 
 const STAR = `<svg class="ic st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.70 7.2.8-5.40 4.90 1.50 7.2L12 18l-6.30 3.60 1.5-7.2L1.80 9.50 9 8.7z" fill="#ffc93c"/></svg>`;
-const pic = a => `<div class="pic" style="--t:${a.t}">${a.e}</div>`;
+const pic = a => `<div class="pic" style="--t:${a.t}">${art(a)}</div>`;
 // the photo lands on top of the placeholder as soon as it arrives
 function fillPic(box, a) { getPhoto(a).then(url => { if (!url) return; const im = new Image(); im.alt = ""; im.onload = () => box.appendChild(im); im.src = url; }); }
 
@@ -763,7 +764,7 @@ function render(anim = "pop") {
   const a = ANIMALS[idx];
   visited.add(idx);
 
-  emojiEl.textContent  = a.e;
+  emojiEl.innerHTML    = art(a);
   nameHeEl.textContent = a.he;
   nameEnEl.textContent = a.en;
   cardEl.style.setProperty("--tint", a.t);
@@ -1074,7 +1075,7 @@ function hideRound() {
   const list = shuffle([hideTarget, ...others]).map(a => ({ a }));
   // sometimes a butterfly sleeps behind one of the bushes instead of an animal
   if (n >= 4 && Math.random() < .5) { const k = list.findIndex(x => x.a !== hideTarget); list[k] = { fly: true }; }
-  seekBtn.classList.toggle("show", hideLvl < 2); seekPic.style.setProperty("--t", hideTarget.t); seekPic.innerHTML = hideTarget.e; fillPic(seekPic, hideTarget);
+  seekBtn.classList.toggle("show", hideLvl < 2); seekPic.style.setProperty("--t", hideTarget.t); seekPic.innerHTML = art(hideTarget); fillPic(seekPic, hideTarget);
   meadow.innerHTML = "";
   list.forEach((x, i) => {
     const b = document.createElement("button"); b.className = "spot";
